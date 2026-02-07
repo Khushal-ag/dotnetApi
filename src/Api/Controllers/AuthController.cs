@@ -13,11 +13,13 @@ public class AuthController : ControllerBase
 {
     private readonly IAuthService _authService;
     private readonly ILogger<AuthController> _logger;
+    private readonly IWebHostEnvironment _env;
 
-    public AuthController(IAuthService authService, ILogger<AuthController> logger)
+    public AuthController(IAuthService authService, ILogger<AuthController> logger, IWebHostEnvironment env)
     {
         _authService = authService;
         _logger = logger;
+        _env = env;
     }
 
     [HttpPost("register")]
@@ -26,7 +28,9 @@ public class AuthController : ControllerBase
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status409Conflict)]
     public async Task<IActionResult> Register([FromBody] RegisterRequest request, CancellationToken cancellationToken)
     {
-        var response = await _authService.RegisterAsync(request, cancellationToken);
+        // Only allow client-specified role in Development (e.g. register as Admin for testing)
+        var effectiveRequest = _env.IsDevelopment() ? request : request with { Role = null };
+        var response = await _authService.RegisterAsync(effectiveRequest, cancellationToken);
         _logger.LogInformation("User registered: {Email}", response.Email);
         return Ok(ApiResponse<AuthResponse>.Ok(response));
     }

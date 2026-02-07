@@ -1,10 +1,13 @@
 using FluentValidation;
 using LmsApi.Application.DTOs.Auth;
+using LmsApi.Domain.Constants;
 
 namespace LmsApi.Application.Validators;
 
 public class RegisterRequestValidator : AbstractValidator<RegisterRequest>
 {
+    private static readonly string[] AllowedRoles = { Roles.Admin, Roles.Instructor, Roles.Student };
+
     public RegisterRequestValidator()
     {
         RuleFor(x => x.Email)
@@ -20,5 +23,8 @@ public class RegisterRequestValidator : AbstractValidator<RegisterRequest>
         RuleFor(x => x.LastName)
             .NotEmpty().WithMessage("Last name is required.")
             .MaximumLength(100);
+        RuleFor(x => x.Role)
+            .Must(role => role is null || AllowedRoles.Contains(role))
+            .WithMessage("Role must be one of: Admin, Instructor, Student.");
     }
 }

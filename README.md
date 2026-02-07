@@ -117,12 +117,12 @@ Then run `make migrate` (or the `dotnet ef database update ...` command above).
 
 ## Main Features
 
-- **Auth**: Register, Login, Refresh token; JWT access tokens; BCrypt password hashing.
+- **Auth**: Register, Login, Refresh token; JWT access tokens; BCrypt password hashing. In **Development only**, register accepts an optional `role` (`Admin`, `Instructor`, or `Student`) so you can create an Admin user for testing without changing the database; in Production all new users are created as Student.
 - **Role-based authorization**: Users have roles (Admin, Instructor, Student). Create/delete courses require Admin; enrollments require any authenticated role. Roles are stored in the database and included in JWT claims.
 - **Users**: CRUD (create, get by id, list with pagination, update, delete).
 - **Courses**: CRUD (create, get all, get by id, update, delete). Create and Delete are **Admin-only**.
 - **Enrollments**: Enroll a user in a course; list enrollments by user (any authenticated role).
-- **Unified API response**: All endpoints return a consistent `ApiResponse<T>` with `success`, `data`, `errors`, and `traceId`.
+- **Unified API response**: All endpoints return a consistent `ApiResponse<T>` with `success`, `data`, and `errors`.
 - **Structured logging**: Serilog with console and rolling file sinks; request/response logging and exception stack traces. See [Logging](#logging).
 - **Rate limiting**: Built-in per-IP rate limiting (e.g. 100 requests per minute). See [Rate limiting](#rate-limiting).
 - **Health checks**: `GET /health` reports SQL Server connectivity. See [Health checks](#health-checks).

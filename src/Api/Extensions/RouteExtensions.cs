@@ -13,7 +13,7 @@ public static class RouteExtensions
             version = "v1",
             routes = new[]
             {
-                new { method = "POST", path = "/api/v1/auth/register", description = "Register (returns tokens)", requiresAuth = false },
+                new { method = "POST", path = "/api/v1/auth/register", description = "Register (returns tokens). Optional: role (Admin/Instructor/Student) in Development only.", requiresAuth = false },
                 new { method = "POST", path = "/api/v1/auth/login", description = "Login", requiresAuth = false },
                 new { method = "POST", path = "/api/v1/auth/refresh", description = "Refresh tokens", requiresAuth = false },
                 new { method = "GET", path = "/api/v1/users", description = "List users", requiresAuth = true },

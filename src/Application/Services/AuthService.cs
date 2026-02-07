@@ -31,6 +31,10 @@ public class AuthService : IAuthService
         if (existing is not null)
             throw new Common.ApplicationException("A user with this email already exists.", "DUPLICATE_EMAIL", 409);
 
+        var role = string.IsNullOrWhiteSpace(request.Role) || !Roles.All.Contains(request.Role.Trim())
+            ? Roles.Student
+            : request.Role.Trim();
+
         var user = new User
         {
             Id = Guid.NewGuid(),
@@ -38,7 +42,7 @@ public class AuthService : IAuthService
             PasswordHash = _passwordHasher.Hash(request.Password),
             FirstName = request.FirstName.Trim(),
             LastName = request.LastName.Trim(),
-            Role = Roles.Student,
+            Role = role,
             CreatedAtUtc = DateTime.UtcNow
         };
 
