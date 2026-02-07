@@ -1,0 +1,92 @@
+# ===========================================
+# .NET - Build results and caches
+# ===========================================
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+**/bin
+**/obj
+**/bin*/
+**/obj*/
+[Ll]og/
+[Ll]ogs/
+
+# .NET Core
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/packages/
+**/packages/
+
+# MSBuild / build logs
+*.binlog
+*.log
+[Bb]uild[Ll]og.*
+
+# Test results
+[Tt]est[Rr]esult*/
+*.VisualState.xml
+TestResult.xml
+nunit-*.xml
+[Cc]ode[Cc]overage/
+coverage*.json
+coverage*.xml
+
+# ===========================================
+# IDE / Editor
+# ===========================================
+# Visual Studio
+.vs/
+*.user
+*.userosscache
+*.sln.docstates
+
+# Rider
+.idea/
+*.sln.iml
+
+# VS Code (optional - remove if you want to share workspace settings)
+# .vscode/
+
+# ===========================================
+# OS
+# ===========================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+*~
+
+# ===========================================
+# Misc
+# ===========================================
+.env
+.env.*
+!.env.example
+~$*
+*.swp
+*.swo
